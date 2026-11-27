@@ -77,7 +77,7 @@ const { formatCrashDiagnostics } = require("./utils/crashDiagnostics");
 const logger = require("./utils/logger");
 
 const DEFAULT_API_BASE_URL =
-  "http://localhost:5000/api";
+  process.env.AGENT_API_BASE_URL || "http://localhost:5001/api";
 
 let mainWindow = null;
 let tray = null;

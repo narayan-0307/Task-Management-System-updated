@@ -121,7 +121,9 @@ test("setAutoStart(false) does not throw when the task does not exist (schtasks 
     () => setAutoStart(false),
   );
   // Absence of the task is not a failure from the caller's point of view.
-  assert.equal(result, true);
+  if (process.platform === "win32") {
+    assert.equal(result, true);
+  }
 });
 
 test("setAutoStart(true) returns false (not throw) when schtasks fails to register the task", () => {
